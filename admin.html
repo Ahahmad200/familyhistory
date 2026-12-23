@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Family Administration | Our Family Heritage</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<meta name="theme-color" content="#10173a">
+<link rel="icon" href="img/knot.svg">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+    <!-- UNIFIED WEBSITE HEADER -->
+<header class="site-header">
+
+    <div class="header-content">
+
+        <div class="site-brand">
+
+            <h1>Our Family Heritage</h1>
+
+            <p>Our roots, our story, our generations</p>
+
+        </div>
+
+        <nav class="main-navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="family-tree.html">Family Tree</a>
+
+            <a href="annals.html">Family Annals</a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+    <main>
+
+        <section class="admin-section">
+
+            <h2>Administrator Dashboard</h2>
+
+            <p class="admin-intro">
+                From here you can manage family members,
+                relationships, announcements and other
+                family records.
+            </p>
+
+
+            <!-- DASHBOARD STATISTICS -->
+
+            <div class="admin-stats">
+
+                <div class="admin-stat-card">
+
+                    <h3 id="totalMembers">
+                        0
+                    </h3>
+
+                    <p>Total Members</p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <h3 id="livingMembers">
+                        0
+                    </h3>
+
+                    <p>Living Members</p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <h3 id="deceasedMembers">
+                        0
+                    </h3>
+
+                    <p>Deceased Members</p>
+
+                </div>
+
+            </div>
+
+
+            <nav class="admin-jump" aria-label="Dashboard sections">
+                <a href="#members">Members</a>
+                <a href="#relationships">Relationships</a>
+                <a href="#parents">Parents without profiles</a>
+                <a href="#annals">Family annals</a>
+            </nav>
+
+            <!-- MEMBER MANAGEMENT -->
+
+            <div class="admin-panel" id="members">
+
+                <div class="admin-panel-header">
+
+                    <div>
+
+                        <h2>Family Members</h2>
+
+                        <p>
+                            Add, edit or remove family members.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="addMemberButton"
+                        class="admin-primary-button"
+                    >
+                        + Add Member
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="admin-search">
+
+                    <input
+                        type="text"
+                        id="memberSearch"
+                        placeholder="Search family member..."
+                    >
+
+                </div>
+
+
+                <!-- MEMBERS LIST -->
+
+                <div id="membersList">
+
+                    <p class="admin-loading">
+                        Loading family members...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MEMBER FORM -->
+
+            <div
+                id="memberFormContainer"
+                class="admin-form-container"
+                style="display: none;"
+            >
+
+                <div class="admin-form-header">
+
+                    <h2 id="memberFormTitle">
+                        Add Family Member
+                    </h2>
+
+                    <button
+                        id="closeMemberForm"
+                        class="admin-close-button"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+
+                <form id="memberForm">
+
+                    <input
+                        type="hidden"
+                        id="memberId"
+                    >
+
+
+                    <label for="fullName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        required
+                    >
+
+
+                    <label for="gender">
+                        Gender
+                    </label>
+
+                    <select id="gender">
+
+                        <option value="">
+                            Select gender
+                        </option>
+
+                        <option value="Male">
+                            Male
+                        </option>
+
+                        <option value="Female">
+                            Female
+                        </option>
+
+                    </select>
+
+
+                    <label for="dateOfBirth">
+                        Date of Birth
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dateOfBirth"
+                    >
+
+
+                    <label for="placeOfBirth">
+                        Place of Birth
+                    </label>
+
+                    <input
+                        type="text"
+                        id="placeOfBirth"
+                      >
+                    <label for="memberPhoto">
+    Family Member Photo
+</label>
+
+<input
+    type="file"
+    id="memberPhoto"
+    accept="image/*"
+>
+
+<p class="admin-form-help">
+    Choose a photo from your phone or computer.
+</p>
+
+                    <label for="isDeceased">
+                        Status
+                    </label>
+
+                    <select id="isDeceased">
+
+                        <option value="false">
+                            Living
+                        </option>
+
+                        <option value="true">
+                            Deceased
+                        </option>
+
+                    </select>
+
+
+                    <label for="dateOfDeath">
+                        Date of Death
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dateOfDeath"
+                    >
+
+
+                    <label for="biography">
+                        Biography
+                    </label>
+
+                    <textarea
+                        id="biography"
+                        rows="7"
+                        placeholder="Write the member's biography..."
+                    ></textarea>
+
+
+                    <div class="admin-form-buttons">
+
+                        <button
+                            type="submit"
+                            class="admin-primary-button"
+                        >
+                            Save Member
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelMemberForm"
+                            class="admin-secondary-button"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+
+                    <p id="memberMessage"></p>
+
+                </form>
+
+            </div>
+
+
+<!-- ================================= -->
+<!-- LINK UNLISTED PARENT TO CHILD -->
+<!-- ================================= -->
+
+<div class="relationship-form">
+
+    <h3>Connect Parent to Child</h3>
+
+    <p>
+        Link a parent without a full profile
+        to an existing family member.
+    </p>
+
+    <form id="parentChildLinkForm">
+
+        <label for="unlistedParentSelect">
+            Select Parent
+        </label>
+
+        <select
+            id="unlistedParentSelect"
+            required
+        >
+            <option value="">
+                Select unlisted parent
+            </option>
+        </select>
+
+        <label for="parentChildSelect">
+            Select Child
+        </label>
+
+        <select
+            id="parentChildSelect"
+            required
+        >
+            <option value="">
+                Select family member
+            </option>
+        </select>
+
+        <button
+            type="submit"
+            class="admin-primary-button"
+        >
+            Link Parent to Child
+        </button>
+
+        <p id="parentChildLinkMessage"></p>
+
+    </form>
+
+</div>
+            
+            <!-- ================================= -->
+<!-- RELATIONSHIP MANAGEMENT -->
+<!-- ================================= -->
+
+<div class="admin-panel" id="relationships" id="members">
+
+    <div class="admin-panel-header">
+
+        <div>
+
+            <h2>Family Relationships</h2>
+
+            <p>
+                Create and manage relationships
+                between family members.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD RELATIONSHIP FORM -->
+
+    <div class="relationship-form">
+
+        <h3>Add Family Relationship</h3>
+
+
+        <label for="relationshipPerson">
+            Person
+        </label>
+
+        <select id="relationshipPerson">
+
+            <option value="">
+                Select person
+            </option>
+
+        </select>
+
+
+        <label for="relationshipType">
+            Relationship
+        </label>
+
+        <select id="relationshipType">
+
+            <option value="">
+                Select relationship
+            </option>
+
+            <option value="child">
+                Child of
+            </option>
+
+            <option value="parent">
+                Parent of
+            </option>
+
+            <option value="spouse">
+                Spouse of
+            </option>
+           
+            <option value="raised_child">
+                Raised Child
+            </option>
+
+        </select>
+
+
+        <label for="relatedPerson">
+            Related Person
+        </label>
+
+        <select id="relatedPerson">
+
+            <option value="">
+                Select related person
+            </option>
+
+        </select>
+
+
+        <div class="admin-form-buttons">
+
+    <button
+        type="button"
+        id="saveRelationshipButton"
+        class="admin-primary-button"
+    >
+        Save Relationship
+    </button>
+
+    <button
+        type="button"
+        id="cancelRelationshipEditButton"
+        class="admin-secondary-button"
+        style="display: none;"
+    >
+        Cancel Edit
+    </button>
+
+</div>
+</div>
+
+        </div>
+
+
+        <p id="relationshipMessage"></p>
+
+        
+    <!-- ================================= -->
+<!-- RECORDED FAMILY RELATIONSHIPS -->
+<!-- ================================= -->
+
+<div class="recorded-relationships-section">
+
+    <h3>Recorded Family Relationships</h3>
+
+    <p>
+        View, edit or remove existing family connections.
+    </p>
+
+    <div id="relationshipsList">
+
+        <p class="admin-loading">
+            Loading recorded relationships...
+        </p>
+
+    </div>
+
+</div>
+<!-- ================================= -->
+<!-- UNLISTED PARENT MANAGEMENT -->
+<!-- ================================= -->
+
+<div class="relationship-form" id="parents">
+
+    <h3>Manage Parents Without Profiles</h3>
+
+    <p>
+        Record a parent who does not have a full
+        profile in the family members list.
+    </p>
+
+    <form id="unlistedParentForm">
+
+    <label for="unlistedParentName">
+        Parent's Full Name
+    </label>
+
+    <input
+        type="text"
+        id="unlistedParentName"
+        placeholder="Enter parent's full name"
+        required
+    >
+
+    <label for="unlistedParentGender">
+        Gender
+    </label>
+
+    <select id="unlistedParentGender">
+
+        <option value="">
+            Select gender
+        </option>
+
+        <option value="Male">
+            Male
+        </option>
+
+        <option value="Female">
+            Female
+        </option>
+
+    </select>
+
+    <label for="unlistedParentStatus">
+        Status
+    </label>
+
+    <select id="unlistedParentStatus">
+
+        <option value="false">
+            Living
+        </option>
+
+        <option value="true">
+            Deceased
+        </option>
+
+    </select>
+
+    <label for="unlistedParentDateOfDeath">
+        Date of Death (if applicable)
+    </label>
+
+    <input
+        type="date"
+        id="unlistedParentDateOfDeath"
+    >
+
+    <label for="unlistedParentNotes">
+        Additional Information
+    </label>
+
+    <textarea
+        id="unlistedParentNotes"
+        placeholder="Optional information about this parent"
+        rows="3"
+    ></textarea>
+
+    <button
+        type="submit"
+        id="saveUnlistedParentButton"
+        class="admin-primary-button"
+    >
+        Save Parent
+    </button>
+
+    <p id="unlistedParentMessage"></p>
+
+</form>
+                        </div>
+
+            <!-- ================================= -->
+            <!-- FAMILY ANNALS MANAGEMENT -->
+            <!-- ================================= -->
+
+            <div class="admin-panel annals-admin-panel" id="annals">
+
+                <div class="admin-panel-header">
+
+                    <div>
+
+                        <h2>Family Annals</h2>
+
+                        <p>
+                            Record and preserve important
+                            events in our family history.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="addAnnalButton"
+                        class="admin-primary-button"
+                    >
+                        + Add Historical Event
+                    </button>
+
+                </div>
+
+
+                <!-- ANNALS FORM -->
+
+                <div
+                    id="annalFormContainer"
+                    class="admin-form-container"
+                    style="display: none;"
+                >
+
+                    <div class="admin-form-header">
+
+                        <h2 id="annalFormTitle">
+                            Add Historical Event
+                        </h2>
+
+                        <button
+                            type="button"
+                            id="closeAnnalForm"
+                            class="admin-close-button"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <form id="annalForm">
+
+                        <input
+                            type="hidden"
+                            id="annalId"
+                        >
+
+
+                        <label for="annalTitle">
+                            Event Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="annalTitle"
+                            placeholder="e.g. Birth of a family member"
+                            required
+                        >
+
+
+                        <label for="annalDate">
+                            Event Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="annalDate"
+                        >
+
+
+                        <label for="annalType">
+                            Event Type
+                        </label>
+
+                        <select
+                            id="annalType"
+                            required
+                        >
+
+                            <option value="">
+                                Select event type
+                            </option>
+
+                            <option value="Birth">
+                                Birth
+                            </option>
+
+                            <option value="Marriage">
+                                Marriage
+                            </option>
+
+                            <option value="Death">
+                                Death
+                            </option>
+
+                            <option value="Achievement">
+                                Achievement
+                            </option>
+
+                            <option value="Education">
+                                Education
+                            </option>
+
+                            <option value="Family Gathering">
+                                Family Gathering
+                            </option>
+
+                            <option value="Historical Event">
+                                Historical Event
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+
+                        <label for="annalPerson">
+                            Related Family Member
+                        </label>
+
+                        <select id="annalPerson">
+
+                            <option value="">
+                                No specific member
+                            </option>
+
+                        </select>
+
+
+                        <label for="annalDescription">
+                            Historical Description
+                        </label>
+
+                        <textarea
+                            id="annalDescription"
+                            rows="6"
+                            placeholder="Describe the event and its significance to the family..."
+                        ></textarea>
+
+
+                        <label for="annalPhotoFile">
+    Historical Event Photo
+</label>
+
+<input
+    type="file"
+    id="annalPhotoFile"
+    accept="image/jpeg,image/png,image/webp"
+>
+<input type="hidden" id="annalPhoto" value="">
+<div id="annalPhotoPreviewContainer" style="display: none;">
+    <p>Photo preview:</p>
+    <img
+        id="annalPhotoPreview"
+        src=""
+        alt="Historical event photo preview"
+        style="width: 100%; max-width: 300px; border-radius: 12px;"
+    >
+    <button
+        type="button"
+        id="removeAnnalPhoto"
+    >
+        Remove Photo
+    </button>
+</div>
+
+
+                        <label class="annal-highlight-label">
+
+                            <input
+                                type="checkbox"
+                                id="annalHighlighted"
+                            >
+
+                            Highlight this important event
+
+                        </label>
+
+
+                        <div class="admin-form-buttons">
+
+                            <button
+                                type="submit"
+                                class="admin-primary-button"
+                            >
+                                Save Historical Event
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancelAnnalForm"
+                                class="admin-secondary-button"
+                            >
+                                Cancel
+                            </button>
+
+                        </div>
+
+
+                        <p id="annalMessage"></p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- EXISTING ANNALS -->
+
+                <div class="annals-admin-list-section">
+
+                    <h3>Recorded Historical Events</h3>
+
+                    <div id="adminAnnalsList">
+
+                        <p class="admin-loading">
+                            Loading historical events...
+                        </p>
+
+                    </div>
+
+                </div>
+
+                            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- UNIFIED WEBSITE FOOTER -->
+<footer class="site-footer">
+
+    <p>
+        © 2026 Our Family Heritage. All Rights Reserved.
+    </p>
+
+    <a href="index.html">Return to Homepage</a>
+
+</footer>
+
+
+    <script
+        type="module"
+        src="js/admin.js"
+    ></script>
+    <script
+    type="module"
+    src="js/annals-admin.js"
+></script>
+
+</body>
+
+</html>
